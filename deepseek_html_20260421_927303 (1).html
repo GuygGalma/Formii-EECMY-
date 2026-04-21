@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EECMY Nagele Borana - Membership Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: #2c5f2d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.2rem;
+            color: #2c5f2d;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #2c5f2d;
+        }
+
+        .lang-toggle {
+            background: #2c5f2d;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hero-small {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1438032005730-c779502df39b?w=1200');
+            background-size: cover;
+            background-position: center;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-small h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-top: -2rem;
+            position: relative;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2c5f2d;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2c5f2d;
+            box-shadow: 0 0 5px rgba(44,95,45,0.3);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-submit {
+            background: #2c5f2d;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #1e3f1f;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .footer {
+            background: #2c5f2d;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 1rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .hero-small h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .lang-content {
+            display: none;
+        }
+
+        .lang-content.active {
+            display: block;
+        }
+
+        .required:after {
+            content: " *";
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-placeholder">✝️</div>
+                <h1>EECMY Nagele Borana</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">🏠 Home / Mana / ቤት</a></li>
+                <li><a href="registration.html" style="color:#2c5f2d; font-weight:bold;">📝 Register / Galmeessaa / ተመዝገብ</a></li>
+            </ul>
+            <button class="lang-toggle" onclick="toggleLanguage()">🌐 Oromo | English | አማርኛ</button>
+        </div>
+    </nav>
+
+    <div class="hero-small">
+        <h1 class="lang-content" data-lang="en">Membership Registration</h1>
+        <h1 class="lang-content" data-lang="om">Galmeessaa Miseensaa</h1>
+        <h1 class="lang-content" data-lang="am">የአባልነት ምዝገባ</h1>
+        <p class="lang-content" data-lang="en">Join our church family</p>
+        <p class="lang-content" data-lang="om">Maatii waldaa kiristaanaa keenyaa keessatti makamaa</p>
+        <p class="lang-content" data-lang="am">የቤተክርስቲያናችን ቤተሰብ ይሁኑ</p>
+    </div>
+
+    <div class="container">
+        <div class="form-card">
+            <div id="successMessage" class="success-message">
+                <div class="lang-content" data-lang="en">✓ Registration submitted successfully! Thank you. We will contact you soon.</div>
+                <div class="lang-content" data-lang="om">✓ Galmeessaan keessan milkaa'inaan ergame! Galatoomi. Dafnee nu qunnamna.</div>
+                <div class="lang-content" data-lang="am">✓ ምዝገባዎ በሚገባ ተልኳል! እናመሰግናለን። በቅርቡ እናገኝዎታለን።</div>
+            </div>
+
+            <form id="registrationForm" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label class="lang-content required" data-lang="en">Full Name</label>
+                    <label class="lang-content required" data-lang="om">Maqaa Guutuu</label>
+                    <label class="lang-content required" data-lang="am">ሙሉ ስም</label>
+                    <input type="text" id="fullname" required placeholder="e.g., Taddasa Gammachiis">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="lang-content" data-lang="en">Age / Umurii</label>
+                        <label class="lang-content" data-lang="om">Umurii</label>
+                        <label class="lang-content" data-lang="am">ዕድሜ</label>
+                        <input type="number" id="age" placeholder="25">
+                    </div>
+                    <div class="form-group">
+                        <label class="lang-content required" data-lang="en">Phone Number</label>
+                        <label class="lang-content required" data-lang="om">Lakkoofsa Bilbilaa</label>
+                        <label class="lang-content required" data-lang="am">ስልክ ቁጥር</label>
+                        <input type="tel" id="phone" required placeholder="0464451313">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="lang-content" data-lang="en">Address</label>
+                    <label class="lang-content" data-lang="om">Teessoo</label>
+                    <label class="lang-content" data-lang="am">አድራሻ</label>
+                    <input type="text" id="address" placeholder="Luuba, Nagele Borana">
+                </div>
+
+                <div class="form-group">
+                    <label class="lang-content" data-lang="en">Ministry / Service Area</label>
+                    <label class="lang-content" data-lang="om">Tajaajila / Ga'ee</label>
+                    <label class="lang-content" data-lang="am">አገልግሎት / ዘርፍ</label>
+                    <select id="ministry">
+                        <option value="">-- Select / Filadhu / ምረጥ --</option>
+                        <option value="Prayer">🙏 Prayer / Kadhaa / ጸሎት</option>
+                        <option value="Worship">🎵 Worship / Waaqeffannaa / አምልኮ</option>
+                        <option value="Youth">🧑‍🤝‍🧑 Youth / Dargaggoota / ወጣቶች</option>
+                        <option value="Women">👩 Women's / Dubartoota / ሴቶች</option>
+                        <option value="Men">👨 Men's / Dhiirrootaa / ወንዶች</option>
+                        <option value="Children">🧒 Children's / Da'Imman / ህጻናት</option>
+                        <option value="Choir">🎤 Choir / Muuziqaa / መዘምራን</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="lang-content" data-lang="en">Message / Comments</label>
+                    <label class="lang-content" data-lang="om">Yaada / Hubadhaa</label>
+                    <label class="lang-content" data-lang="am">መልዕክት / አስተያየት</label>
+                    <textarea id="message" rows="4" placeholder="Any prayer requests or comments... / Kadhaa ykn yaada qabaatte... / የጸሎት ጥያቄ ወይም አስተያየት..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span class="lang-content" data-lang="en">✝️ Submit Registration</span>
+                    <span class="lang-content" data-lang="om">✝️ Galmeessaa Ergi</span>
+                    <span class="lang-content" data-lang="am">✝️ ምዝገባ አስገባ</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="lang-content" data-lang="en">
+            <p>© 2026 EECMY Nagele Borana Congregation | Luuba, Nagele Borana, Ethiopia | ✝️ | Phone: 0464451313</p>
+        </div>
+        <div class="lang-content" data-lang="om">
+            <p>© 2026 EECMY Nagele Borana Waldaa Kiristaanaa | Luuba, Nageellee Booranaa, Itoophiyaa | ✝️ | Bilbila: 0464451313</p>
+        </div>
+        <div class="lang-content" data-lang="am">
+            <p>© 2026 የኢምንጦች ናገሌ ቦራና ጉባኤ | ሉባ ፣ ናገሌ ቦራና ፣ ኢትዮጵያ | ✝️ | ስልክ: 0464451313</p>
+        </div>
+    </div>
+
+    <script>
+        let currentLanguage = 'en';
+
+        function toggleLanguage() {
+            if (currentLanguage === 'en') {
+                currentLanguage = 'om';
+            } else if (currentLanguage === 'om') {
+                currentLanguage = 'am';
+            } else {
+                currentLanguage = 'en';
+            }
+            
+            document.querySelectorAll('.lang-content').forEach(el => {
+                if (el.getAttribute('data-lang') === currentLanguage) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const fullname = document.getElementById('fullname').value;
+            const age = document.getElementById('age').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const ministry = document.getElementById('ministry').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple validation
+            if (!fullname || !phone) {
+                alert(currentLanguage === 'en' ? 'Please fill in required fields (Name and Phone)' :
+                      currentLanguage === 'om' ? 'Maaloo bakkeewwan barbaachisoo guuti (Maqaa fi Bilbila)' :
+                      'እባክዎ አስፈላጊ መስኮችን ይሙሉ (ስም እና ስልክ)');
+                return;
+            }
+            
+            // Here you can send data to your backend or email
+            // For now, show success message
+            const successDiv = document.getElementById('successMessage');
+            successDiv.style.display = 'block';
+            
+            // Clear form
+            document.getElementById('registrationForm').reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 5000);
+            
+            // Log to console (you can replace with actual email/backend)
+            console.log('Registration Data:', { fullname, age, phone, address, ministry, message });
+            
+            // Optional: Send to email using FormSubmit or similar service
+            // You can use: action="https://formsubmit.co/your-email@example.com" method="POST"
+        }
+        
+        // Initialize language
+        document.addEventListener('DOMContentLoaded', function() {
+            currentLanguage = 'en';
+            document.querySelectorAll('.lang-content').forEach(el => {
+                if (el.getAttribute('data-lang') === 'en') {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
