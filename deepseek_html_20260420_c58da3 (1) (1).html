@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EECMY Nagele Borana Congregation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: white;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: #2c5f2d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo h1 {
+            font-size: 1.2rem;
+            color: #2c5f2d;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2c5f2d;
+        }
+
+        .lang-toggle {
+            background: #2c5f2d;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1583189808680-a4f00f5abfc1?w=1200');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section h2 {
+            color: #2c5f2d;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #2c5f2d;
+            display: inline-block;
+        }
+
+        /* Cards */
+        .service-card, .about-card {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .service-time {
+            color: #2c5f2d;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .schedule-item {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .schedule-day {
+            font-size: 1.5rem;
+            color: #2c5f2d;
+            font-weight: bold;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-placeholder {
+            background: #e0e0e0;
+            height: 150px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        /* Contact */
+        .contact-info {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .contact-detail {
+            margin: 0.5rem 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c5f2d;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .language-section {
+            display: block;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-placeholder">✝️</div>
+                <h1>EECMY Nagele Borana</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home')">Home / Mana</a></li>
+                <li><a href="#" onclick="showSection('about')">About / Waa'ee</a></li>
+                <li><a href="#" onclick="showSection('services')">Services / Tajaajila</a></li>
+                <li><a href="#" onclick="showSection('gallery')">Gallery / Maaqalaa</a></li>
+                <li><a href="#" onclick="showSection('contact')">Contact / Qunnamtii</a></li>
+            </ul>
+            <button class="lang-toggle" onclick="toggleLanguage()">Oromo / English</button>
+        </div>
+    </nav>
+
+    <div id="home" class="language-section">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="en">Welcome to EECMY Nagele Borana Congregation</h1>
+                <h1 class="om">Baga nagaan dhufte EECMY Nagele Borana Waldaa Kiristaanaa</h1>
+                <p class="en">Worshiping God, Serving Community</p>
+                <p class="om">Waaqeffannaa Waaqayyoo, Tajaajila Hawaasaa</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="section">
+                <h2 class="en">Latest Updates</h2>
+                <h2 class="om">Oduu Haaraa</h2>
+                <div class="about-card">
+                    <p class="en">Welcome to EECMY Nagele Borana Congregation. We are a community of faith dedicated to worshiping God and serving our neighbors in Nagele Borana.</p>
+                    <p class="om">Baga nagaan dhufte EECMY Nagele Borana Waldaa Kiristaanaatti. Nuti hawaasa amantaa kan Waaqeffannaa Waaqayyoofi tajaajila ollaa keenyaa Nagelee Booranaatti kenname.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="about" class="language-section hidden">
+        <div class="container">
+            <div class="section">
+                <h2 class="en">About Us</h2>
+                <h2 class="om">Waa'ee Keenya</h2>
+                <div class="about-card">
+                    <p class="en">EECMY Nagele Borana Congregation is part of the Ethiopian Evangelical Church Mekane Yesus. We are located in Luuba, Nagele Borana, serving the Borana community with love and faith since many years.</p>
+                    <p class="om">EECMY Nagele Borana Waldaan Kiristaanaa kutaa EECMY (Mekane Yesus) ti. Nuti Luuba, Nagelee Booranaa keessatti argamna, hawaasa Booranaa jaalalaafi amantiin tajaajilaa jirra.</p>
+                </div>
+                <div class="about-card">
+                    <h3 class="en">Our Mission</h3>
+                    <h3 class="om">Ergama Keenya</h3>
+                    <p class="en">To spread the Gospel, worship God, and serve humanity through love and compassion.</p>
+                    <p class="om">Wangeela babal'isuuf, Waaqayyo waaqeffachuuf, fi namummaaf jaalalaafi gara-laafinaan tajaajiluuf.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="services" class="language-section hidden">
+        <div class="container">
+            <div class="section">
+                <h2 class="en">Worship Schedule</h2>
+                <h2 class="om">Yeroo Waaqeffannaa</h2>
+                <div class="schedule-grid">
+                    <div class="schedule-item">
+                        <div class="schedule-day">Dilbata / Sunday</div>
+                        <div class="schedule-time">Ganama / Morning</div>
+                        <p class="en">Morning Worship Service</p>
+                        <p class="om">Yeroo Waaqeffannaa Bariitii</p>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="schedule-day">Dilbata / Sunday</div>
+                        <div class="schedule-time">Galgala / Evening</div>
+                        <p class="en">Youth Service</p>
+                        <p class="om">Saganta Dargaggootaa</p>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="schedule-day">Kaamisaa / Wednesday</div>
+                        <div class="schedule-time">Galgala / Evening</div>
+                        <p class="en">Prayer & Worship Service</p>
+                        <p class="om">Yeroo Kadhaa fi Waaqeffannaa</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gallery" class="language-section hidden">
+        <div class="container">
+            <div class="section">
+                <h2 class="en">Gallery</h2>
+                <h2 class="om">Maaqalaa</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-placeholder">✝️ Photo 1</div>
+                    <div class="gallery-placeholder">✝️ Photo 2</div>
+                    <div class="gallery-placeholder">✝️ Photo 3</div>
+                    <div class="gallery-placeholder">✝️ Photo 4</div>
+                </div>
+                <p class="en" style="margin-top: 1rem; text-align: center;">Add your church photos here</p>
+                <p class="om" style="margin-top: 1rem; text-align: center;">Fakkii waldaa keessanii as dabalaa</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="language-section hidden">
+        <div class="container">
+            <div class="section">
+                <h2 class="en">Contact Us</h2>
+                <h2 class="om">Nu Qunnamuu</h2>
+                <div class="contact-info">
+                    <div class="contact-detail"><strong>📞 Phone / Bilbila:</strong> 0464451313</div>
+                    <div class="contact-detail"><strong>📍 Address / Teessoo:</strong> Luuba, Nageellee Booranaa, Ethiopia</div>
+                    <div class="contact-detail"><strong>✝️ EECMY Nagele Borana Congregation</strong></div>
+                </div>
+                <div class="about-card">
+                    <p class="en">You can also reach us during our worship services or by phone.</p>
+                    <p class="om">Yeroo waaqeffannaa keessaniis ykn bilbilaan nu qunnamuu dandeessu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 EECMY Nagele Borana Congregation | Luuba, Nageellee Booranaa | ✝️</p>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = ['home', 'about', 'services', 'gallery', 'contact'];
+            sections.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) element.classList.add('hidden');
+            });
+            const activeSection = document.getElementById(sectionId);
+            if (activeSection) activeSection.classList.remove('hidden');
+        }
+
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            const enElements = document.querySelectorAll('.en');
+            const omElements = document.querySelectorAll('.om');
+            
+            if (currentLang === 'en') {
+                enElements.forEach(el => el.style.display = 'none');
+                omElements.forEach(el => el.style.display = 'block');
+                currentLang = 'om';
+            } else {
+                enElements.forEach(el => el.style.display = 'block');
+                omElements.forEach(el => el.style.display = 'none');
+                currentLang = 'en';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            const enElements = document.querySelectorAll('.en');
+            const omElements = document.querySelectorAll('.om');
+            enElements.forEach(el => el.style.display = 'block');
+            omElements.forEach(el => el.style.display = 'none');
+            showSection('home');
+        });
+    </script>
+</body>
+</html>
